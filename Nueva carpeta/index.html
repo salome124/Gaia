@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Proyecto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Planificador de Proyecto</h1>
+        <form id="projectForm">
+            <label for="stage">Etapa:</label>
+            <select id="stage" name="stage" required>
+                <option value="">Selecciona una etapa</option>
+                <option value="Sensor">Sensor</option>
+                <option value="Programación">Programación</option>
+                <option value="IOT">IoT</option>
+                <option value="Bases de Datos">Bases de Datos</option>
+                <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                <option value="Digital Twin">Digital Twin</option>
+            </select>
+
+            <label for="activity">Actividad:</label>
+            <input type="text" id="activity" name="activity" placeholder="Descripción de la actividad" required>
+
+            <label for="startDate">Fecha de Inicio:</label>
+            <input type="date" id="startDate" name="startDate" required>
+
+            <label for="endDate">Fecha de Fin:</label>
+            <input type="date" id="endDate" name="endDate" required>
+
+            <button type="submit">Agregar Actividad</button>
+        </form>
+
+        <h2>Registro de Actividades</h2>
+        <table id="activitiesTable">
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Actividad</th>
+                    <th>Fecha de Inicio</th>
+                    <th>Fecha de Fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Aquí se mostrarán las actividades registradas -->
+            </tbody>
+        </table>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button id="exportCSV">Exportar a CSV</button>
+            <input type="file" id="importCSV" accept=".csv" style="display: none;" />
+            <label for="importCSV" class="button" style="margin-left: 10px; cursor: pointer;">Importar CSV</label>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard GAIA - Monitoreo Hidropónico</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js "></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css " rel="stylesheet"/>
+  <style>
+    :root {
+      --primary-color: #2e7d32;
+      --secondary-color: #66bb6a;
+      --accent-color: #81c784;
+      --background-color: #0b3d91;
+      --card-bg: #194d33;
+      --text-color: #ffffff;
+      --success-color: #66bb6a;
+      --warning-color: #ffd54f;
+      --danger-color: #ef5350;
+      --agua-color: #4fc3f7;
+      --ph-color: #ba68c8;
+      --luz-color: #ffd700;
+      --humedad-color: #a1887f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', 'Arial', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      min-height: 100vh;
+    }
+
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .title-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .title {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-icon {
+      font-size: 28px;
+      margin-right: 15px;
+      color: var(--accent-color);
+    }
+
+    .current-stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, rgba(20, 30, 70, 0.5), rgba(10, 20, 50, 0.8));
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--accent-color);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .ph .stat-value { color: var(--ph-color); }
+    .humedad .stat-value { color: var(--humedad-color); }
+    .luz .stat-value { color: var(--luz-color); }
+    .agua .stat-value { color: var(--agua-color); }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .chart-container {
+      height: 320px;
+      position: relative;
+    }
+
+    .chart-title {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      z-index: 10;
+    }
+
+    .update-time {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+    }
+
+    .update-icon {
+      margin-right: 5px;
+      color: var(--accent-color);
+    }
+
+    .form-title {
+      color: var(--accent-color);
+      margin-bottom: 20px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-icon {
+      margin-right: 10px;
+      color: var(--accent-color);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .data-table th {
+      background-color: rgba(0, 0, 0, 0.2);
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    .status-critico {
+      color: var(--danger-color);
+      font-weight: bold;
+    }
+
+    .status-normal {
+      color: var(--success-color);
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 15px 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      border-left: 4px solid var(--accent-color);
+      display: flex;
+      align-items: flex-start;
+      max-width: 350px;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    .notification-icon {
+      font-size: 24px;
+      color: var(--accent-color);
+    }
+
+    .notification-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+    }
+
+    @media (max-width: 1200px) {
+      .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px;
+      }
+      .current-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+      }
+      .current-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="header card">
+      <div class="title-container">
+        <i class="fas fa-seedling title-icon"></i>
+        <h1 class="title">Dashboard GAIA</h1>
+      </div>
+      <div class="update-time">
+        <i class="fas fa-sync update-icon"></i>
+        <span id="last-update">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="current-stats">
+      <div class="stat-card ph fade-in">
+        <i class="fas fa-tint stat-icon"></i>
+        <div class="stat-value" id="ph-value">7.0</div>
+        <div class="stat-label">pH del Agua</div>
+      </div>
+      <div class="stat-card humedad fade-in" style="animation-delay: 0.1s">
+        <i class="fas fa-water stat-icon"></i>
+        <div class="stat-value" id="humedad-value">65%</div>
+        <div class="stat-label">Humedad (%)</div>
+      </div>
+      <div class="stat-card luz fade-in" style="animation-delay: 0.2s">
+        <i class="fas fa-sun stat-icon"></i>
+        <div class="stat-value" id="luz-value">450</div>
+        <div class="stat-label">Luz (lux)</div>
+      </div>
+      <div class="stat-card agua fade-in" style="animation-delay: 0.3s">
+        <i class="fas fa-droplet stat-icon"></i>
+        <div class="stat-value" id="agua-value">90%</div>
+        <div class="stat-label">Nivel de Agua</div>
+      </div>
+    </div>
+
+    <!-- Aquí van los gráficos -->
+    <div class="card chart-container fade-in">
+      <div class="chart-title">Temperatura y Humedad</div>
+      <canvas id="tempHumedadChart"></canvas>
+    </div>
+
+    <div class="card chart-container fade-in" style="animation-delay: 0.2s">
+      <div class="chart-title">Valores de Sensores</div>
+      <canvas id="sensoresBarChart"></canvas>
+    </div>
+
+    <div class="card chart-container fade-in" style="animation-delay: 0.3s">
+      <div class="chart-title">Alertas</div>
+      <canvas id="alertasPieChart"></canvas>
+    </div>
+
+    <div class="card chart-container fade-in" style="animation-delay: 0.4s">
+      <div class="chart-title">Mapa de Calor</div>
+      <canvas id="mapaCalorChart"></canvas>
+    </div>
+
+    <!-- Tabla de datos recientes -->
+    <div class="card fade-in" style="grid-column: 1 / -1;">
+      <h2 class="form-title"><i class="fas fa-table form-icon"></i>Datos Recientes</h2>
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fecha/Hora</th>
+              <th>Zona</th>
+              <th>pH</th>
+              <th>Humedad</th>
+              <th>Luz</th>
+              <th>Nivel de Agua</th>
+              <th>Alerta</th>
+            </tr>
+          </thead>
+          <tbody id="recent-data">
+            <tr><td colspan="7">Cargando datos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sistema de notificaciones -->
+  <div class="notification" id="notification">
+    <i class="fas fa-bell notification-icon"></i>
+    <div class="notification-content">
+      <div class="notification-title">Notificación</div>
+      <div class="notification-message" id="notification-message">Mensaje de la notificación</div>
+    </div>
+    <div class="notification-close" onclick="closeNotification()">
+      <i class="fas fa-times"></i>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const sheetUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRMSGHq3hm1M-BJcqOlFMEQ0TjOW2gbDvEB0Mz6l7ocPmRH2fonMGvzkk54Dc5XQ0QA-mAbhDfirzbb/pub?output=csv ';
+      let allData = [];
+      let charts = {};
+
+      initCharts();
+      loadData();
+      setInterval(loadData, 60000);
+
+      function loadData() {
+        fetch(sheetUrl)
+          .then(response => response.text())
+          .then(data => {
+            const rows = parseCSV(data);
+            allData = rows;
+            updateDashboard(rows);
+            const now = new Date();
+            document.getElementById('last-update').textContent = now.toLocaleTimeString();
+          })
+          .catch(error => {
+            console.error('Error al cargar datos:', error);
+            showNotification('Error', 'No se pudieron cargar los datos.', 'error');
+          });
+      }
+
+      function parseCSV(csvText) {
+        return csvText.split('\n').map(line => {
+          let inQuotes = false;
+          let currentField = '';
+          let fields = [];
+          for (let i = 0; i < line.length; i++) {
+            const char = line[i];
+            if (char === '"') inQuotes = !inQuotes;
+            else if (char === ',' && !inQuotes) {
+              fields.push(currentField);
+              currentField = '';
+            } else {
+              currentField += char;
+            }
+          }
+          fields.push(currentField);
+          return fields;
+        }).filter(row => row.some(field => field.trim() !== ''));
+      }
+
+      function updateDashboard(rows) {
+        if (rows.length <= 1) return;
+        const dataRows = rows.slice(1);
+        const lastRow = dataRows[dataRows.length - 1];
+
+        // Valores actuales
+        document.getElementById('ph-value').textContent = lastRow[2] || '7.0';
+        document.getElementById('humedad-value').textContent = `${lastRow[3]}%`;
+        document.getElementById('luz-value').textContent = lastRow[4] || '450';
+        document.getElementById('agua-value').textContent = `${lastRow[5]}%`;
+
+        updateRecentDataTable(dataRows.slice(-10));
+        updateCharts(dataRows);
+      }
+
+      function updateRecentDataTable(recentData) {
+        recentData.reverse();
+        const tableRows = recentData.map(row => `
+          <tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+            <td>${row[3]}</td>
+            <td>${row[4]}</td>
+            <td>${row[5]}</td>
+            <td class="${row[6]?.toLowerCase().includes('critico') ? 'status-critico' : 'status-normal'}">${row[6]}</td>
+          </tr>`).join('');
+        document.getElementById('recent-data').innerHTML = tableRows || '<tr><td colspan="7">No hay datos</td></tr>';
+      }
+
+      function initCharts() {
+        Chart.defaults.color = 'rgba(255, 255, 255, 0.7)';
+        Chart.defaults.font.family = "'Montserrat', 'Arial', sans-serif";
+
+        // Gráfico temperatura y humedad
+        const tempHumedadCtx = document.getElementById('tempHumedadChart').getContext('2d');
+        charts.tempHumedad = new Chart(tempHumedadCtx, {
+          type: 'line',
+          data: {
+            labels: [],
+            datasets: [
+              { label: 'Temperatura (°C)', data: [], borderColor: '#FFA726', tension: 0.4, fill: true },
+              { label: 'Humedad (%)', data: [], borderColor: '#66BB6A', tension: 0.4, fill: true }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { labels: { usePointStyle: true } }
+            },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+          }
+        });
+
+        // Gráfico de barras
+        const sensoresCtx = document.getElementById('sensoresBarChart').getContext('2d');
+        charts.sensoresBar = new Chart(sensoresCtx, {
+          type: 'bar',
+          data: {
+            labels: ['pH', 'Humedad', 'Luz', 'Agua'],
+            datasets: [{ data: [7.0, 65, 450, 90], backgroundColor: ['#BA68C8', '#A1887F', '#FFD700', '#4FC3F7'] }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } }
+            }
+          }
+        });
+
+        // Gráfico de alertas
+        const alertasCtx = document.getElementById('alertasPieChart').getContext('2d');
+        charts.alertasPie = new Chart(alertasCtx, {
+          type: 'pie',
+          data: {
+            labels: ['Normal', 'Crítico'],
+            datasets: [{ data: [90, 10], backgroundColor: ['#66BB6A', '#EF5350'] }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: 'right' }
+            }
+          }
+        });
+
+        // Mapa de calor
+        const mapaCalorCtx = document.getElementById('mapaCalorChart').getContext('2d');
+        charts.mapaCalor = new Chart(mapaCalorCtx, {
+          type: 'bubble',
+          data: {
+            datasets: [{
+              label: 'Temperatura',
+              data: [{x: 10, y: 20, r: 10}, {x: 30, y: 40, r: 15}],
+              backgroundColor: '#FFA726'
+            }, {
+              label: 'Humedad',
+              data: [{x: 50, y: 60, r: 12}],
+              backgroundColor: '#66BB6A'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              x: { min: 0, max: 100, title: { display: true, text: 'X' } },
+              y: { min: 0, max: 100, title: { display: true, text: 'Y' } }
+            }
+          }
+        });
+      }
+
+      function updateCharts(dataRows) {
+        const lastEntries = dataRows.slice(-10);
+        const labels = lastEntries.map(row => row[0].split(' ')[1]);
+        const tempData = lastEntries.map(row => parseFloat(row[2]) || 0);
+        const humData = lastEntries.map(row => parseFloat(row[3]) || 0);
+
+        charts.tempHumedad.data.labels = labels;
+        charts.tempHumedad.data.datasets[0].data = tempData;
+        charts.tempHumedad.data.datasets[1].data = humData;
+        charts.tempHumedad.update();
+
+        charts.sensoresBar.data.datasets[0].data = [7.0, 65, 450, 90];
+        charts.sensoresBar.update();
+
+        charts.alertasPie.data.datasets[0].data = [90, 10];
+        charts.alertasPie.update();
+
+        charts.mapaCalor.data.datasets[0].data = [{x: 10, y: 20, r: 10}];
+        charts.mapaCalor.update();
+      }
+
+      function showNotification(title, message, type = 'info') {
+        const notification = document.getElementById('notification');
+        const msg = document.getElementById('notification-message');
+        const icon = notification.querySelector('.notification-icon');
+        notification.querySelector('.notification-title').textContent = title;
+        msg.textContent = message;
+
+        if (type === 'success') {
+          icon.className = 'fas fa-check-circle notification-icon';
+          icon.style.color = 'var(--success-color)';
+        } else if (type === 'error') {
+          icon.className = 'fas fa-exclamation-circle notification-icon';
+          icon.style.color = 'var(--danger-color)';
+        } else {
+          icon.className = 'fas fa-info-circle notification-icon';
+          icon.style.color = 'var(--accent-color)';
+        }
+
+        notification.classList.add('show');
+        setTimeout(() => closeNotification(), 5000);
+      }
+
+      window.closeNotification = function () {
+        document.getElementById('notification').classList.remove('show');
+      };
+    });
+  </script>
+</body>
+</html>

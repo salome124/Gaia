@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Gaia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Marcellus', serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            background-color: #2a4e80;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .sidebar {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .button {
+            background: #2a4e80;
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #1d365a;
+            transform: scale(1.1);
+        }
+
+        .content {
+            font-size: 60px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            color: #2a4e80;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div onclick="showMenu()">Menú</div>
+        <div onclick="showProject()">Proyecto</div>
+    </div>
+
+    <div class="container" id="main-container">
+        <div class="sidebar" id="sidebar">
+            <button class="button" onclick="showObjetivo()">Objetivo General</button>
+            <button class="button" onclick="showEspecifico()">Objetivo Específico</button>
+            <button class="button" onclick="showIntegrantes()">Integrantes</button>
+            <button class="button" onclick="showEtapas()">Etapas del Proyecto</button>
+        </div>
+        <div class="content" id="title">
+            GAIA
+        </div>
+    </div>
+
+    <div class="container hidden" id="project-container">
+        <div class="sidebar">
+            <button class="button">Fase 1</button>
+            <button class="button">Fase 2</button>
+            <button class="button">Fase 3</button>
+            <button class="button">Fase 4</button>
+            <button class="button">Fase 5</button>
+            <button class="button">Fase 6</button>
+            <button class="button" onclick="showMenu()">Volver</button>
+        </div>
+        <div class="content">
+            Proyecto Gaia
+        </div>
+    </div>
+
+    <script>
+        function showMenu() {
+            document.getElementById("main-container").classList.remove("hidden");
+            document.getElementById("project-container").classList.add("hidden");
+        }
+
+        function showProject() {
+            document.getElementById("main-container").classList.add("hidden");
+            document.getElementById("project-container").classList.remove("hidden");
+        }
+
+        function showObjetivo() {
+            alert("Objetivo General: Implementar tecnologías innovadoras para la optimización del rendimiento agrícola mediante sensores avanzados.");
+        }
+
+        function showEspecifico() {
+            alert("Objetivo Específico: Desarrollar un sistema de monitoreo en tiempo real para mejorar la eficiencia en el uso de recursos agrícolas.");
+        }
+
+        function showIntegrantes() {
+            alert("Integrantes:\n- Manuel Ortiz\n- Isabella Suarez\n- Salomé Vargas");
+        }
+
+        function showEtapas() {
+            alert("Etapas del Proyecto:\n1. Investigación\n2. Desarrollo\n3. Pruebas y validación");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1411 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Gaia - Innovación Hidropónica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Variables globales */
+    :root {
+      --primary-color: #1a5d1a;
+      --primary-light: #319b31;
+      --secondary-color: #3498db;
+      --accent-color: #68bb59;
+      --background-color: #f8fcf8;
+      --text-color: #2c3e50;
+      --box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease-in-out;
+    }
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    /* Barra de navegación */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: white;
+      box-shadow: var(--box-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      height: 50px;
+      display: flex;
+      align-items: center;
+    }
+    .logo img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--primary-color);
+      background-color: rgba(26, 93, 26, 0.1);
+    }
+    /* Contenido principal */
+    .main-content {
+      display: flex;
+      min-height: calc(100vh - 80px);
+      padding: 30px 5%;
+      gap: 30px;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: var(--box-shadow);
+      padding: 25px;
+      height: fit-content;
+    }
+    .sidebar-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0f0e0;
+    }
+    .sidebar-button {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      background-color: white;
+      color: var(--text-color);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    .sidebar-button i {
+      margin-right: 10px;
+      color: var(--primary-color);
+    }
+    .sidebar-button:hover {
+      background-color: var(--primary-light);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .sidebar-button:hover i {
+      color: white;
+    }
+    /* Sección principal */
+    .content-section {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: var(--box-shadow);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+    }
+    .main-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .subtitle {
+      color: var(--text-color);
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .motto {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      color: var(--primary-light);
+      margin-bottom: 40px;
+      font-style: italic;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+    }
+    .cta-button {
+      padding: 14px 28px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+    }
+    .cta-button i {
+      margin-right: 10px;
+    }
+    .cta-button.secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+    }
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+    }
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 700px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: modalFadeIn 0.3s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      color: var(--text-color);
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: var(--transition);
+    }
+    .close-modal:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+    /* Equipo */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .team-member {
+      text-align: center;
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .team-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-color);
+      margin-bottom: 15px;
+    }
+    .team-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .menu-button {
+      padding: 15px;
+      background-color: white;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .menu-button:hover {
+      background-color: var(--primary-light);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .menu-button i {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+    .menu-button:hover i {
+      color: white;
+    }
+    .menu-button small {
+      display: block;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      opacity: 0.8;
+    }
+    /* Upload area */
+    .upload-area {
+      border: 2px dashed var(--primary-color);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .upload-area:hover {
+      background-color: rgba(26, 93, 26, 0.05);
+    }
+    .upload-area i {
+      font-size: 40px;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    .upload-text {
+      margin-bottom: 10px;
+    }
+    .upload-button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    /* Gallery */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .photo-item {
+      border-radius: 8px;
+      overflow: hidden;
+      height: 120px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .delete-photo {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background-color: rgba(255, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .photo-item:hover .delete-photo {
+      opacity: 1;
+    }
+    /* Document viewer */
+    .document-viewer {
+      width: 100%;
+      height: 500px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: auto;
+    }
+    .process-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9em;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    .process-table th, .process-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #dddddd;
+    }
+    .process-table th {
+      background-color: var(--primary-color);
+      color: white;
+      text-transform: uppercase;
+      font-size: 0.8em;
+    }
+    .process-table tr:nth-child(even) {
+      background-color: #f3f3f3;
+    }
+    .process-table tr:hover {
+      background-color: #f1f1f1;
+    }
+    .priority-p0 { background-color: #ffcccc; }
+    .priority-p1 { background-color: #ffe6cc; }
+    .priority-p2 { background-color: #ffffcc; }
+    .priority-p3 { background-color: #e6ffcc; }
+    .status-completed { color: #1a5d1a; font-weight: bold; }
+    .status-encurso { color: #e67e22; font-weight: bold; }
+    .status-sincomenzar { color: #7f8c8d; }
+    .download-button {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: var(--transition);
+    }
+    .download-button:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    /* Estilos para la bitácora */
+    .bitacora-section {
+      background-color: #f8f9fa;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .bitacora-section h3 {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-top: 25px;
+    }
+    .code-block {
+      background-color: #2d2d2d;
+      color: #f8f8f8;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+      font-family: monospace;
+      margin-top: 15px;
+    }
+    /* Media queries */
+    @media screen and (max-width: 960px) {
+      .main-content {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .team-grid, .menu-grid, .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-title {
+        font-size: 3.5rem;
+      }
+      .process-table {
+        font-size: 0.8em;
+      }
+      .process-table th, .process-table td {
+        padding: 8px 10px;
+      }
+      .logo {
+        height: 40px;
+      }
+    }
+    @media screen and (max-width: 640px) {
+      .main-title {
+        font-size: 2.5rem;
+      }
+      .motto {
+        font-size: 1.4rem;
+      }
+      .subtitle {
+        font-size: 1.1rem;
+      }
+      .cta-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .team-grid, .menu-grid, .photo-gallery {
+        grid-template-columns: 1fr;
+      }
+      .process-table {
+        display: block;
+        overflow-x: auto;
+      }
+      .logo {
+        height: 35px;
+      }
+    }
+
+    /* ===== ESTILOS DEL CHAT IA (como en la imagen) ===== */
+    .chat-modal {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 400px;
+      height: 500px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      flex-direction: column;
+      font-family: 'Raleway', sans-serif;
+      overflow: hidden;
+    }
+    .chat-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      position: relative;
+    }
+    .close-chat {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .chat-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 15px;
+      background-color: #f8fcf8;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .message {
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 80%;
+      line-height: 1.5;
+    }
+    .user-message {
+      background-color: var(--primary-color);
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+    .bot-message {
+      background-color: #e0f5e0;
+      color: #2c3e50;
+      align-self: flex-start;
+    }
+    .chat-input-area {
+      display: flex;
+      padding: 10px;
+      background: white;
+      border-top: 1px solid #e0f0e0;
+    }
+    .chat-input-area input {
+      flex-grow: 1;
+      padding: 10px;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      outline: none;
+      font-family: 'Raleway', sans-serif;
+    }
+    .chat-input-area button {
+      margin-left: 8px;
+      padding: 10px 14px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chat-input-area button:hover {
+      background-color: var(--primary-light);
+    }
+    /* Preguntas rápidas (como en la imagen) */
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      background-color: #f8fcf8;
+      border-top: 1px solid #e0f0e0;
+      font-size: 0.9rem;
+    }
+    .quick-questions button {
+      padding: 8px 12px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.85rem;
+    }
+    .quick-questions button:hover {
+      background-color: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3 class="sidebar-title">Explora Proyecto Gaia</h3>
+      <button class="sidebar-button" onclick="openModal('corporativo')">
+        <i class="fas fa-building"></i> Corporativo
+      </button>
+      <button class="sidebar-button" onclick="openModal('database')">
+        <i class="fas fa-database"></i> Base de Datos
+      </button>
+      <button class="sidebar-button" onclick="openModal('mundo3d')">
+        <i class="fas fa-cube"></i> 3D
+      </button>
+      <button class="sidebar-button" onclick="openModal('digitaltwin')">
+        <i class="fas fa-digital-tachograph"></i> Digital Twin
+      </button>
+      <button class="sidebar-button" onclick="openModal('ia')">
+        <i class="fas fa-brain"></i> IA
+      </button>
+      <button class="sidebar-button" onclick="openModal('sensores')">
+        <i class="fas fa-microchip"></i> Sensores
+      </button>
+      <button class="sidebar-button" onclick="window.open('dashboardd(1).html', '_blank')">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </button>
+      <button class="sidebar-button" onclick="openModal('team')">
+        <i class="fas fa-users"></i> Integrantes
+      </button>
+      <button class="sidebar-button" onclick="openModal('cronograma')">
+        <i class="fas fa-calendar-alt"></i> Cronograma
+      </button>
+      <button class="sidebar-button" onclick="openModal('bitacoras')">
+        <i class="fas fa-book"></i> Bitácoras
+      </button>
+      <button class="sidebar-button" onclick="openModal('prototipos')">
+        <i class="fas fa-flask"></i> Prototipos
+      </button>
+      <button class="sidebar-button" onclick="openModal('cultivo')">
+        <i class="fas fa-seedling"></i> Cultivo Proceso
+      </button>
+      <button class="sidebar-button" onclick="openModal('evidencias')">
+        <i class="fas fa-camera"></i> Evidencias
+      </button>
+    </div>
+
+    <!-- Sección principal -->
+    <div class="content-section">
+      <h1 class="main-title">PROYECTO GAIA</h1>
+      <p class="subtitle">Innovación tecnológica sustentable para la optimización del rendimiento agrícola en sistemas hidropónicos urbanos</p>
+      <p class="motto">"Gaia: En su cultivo, el futuro siempre activo"</p>
+      <div class="cta-buttons">
+        <button class="cta-button" onclick="openModal('about')">
+          <i class="fas fa-seedling"></i> Conocer más
+        </button>
+        <button class="cta-button secondary" onclick="openModal('prototipos')">
+          <i class="fas fa-flask"></i> Ver prototipos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modal-text"></div>
+    </div>
+  </div>
+
+  <!-- ===== CHAT DE IA (como en la imagen) ===== -->
+  <div class="chat-modal" id="chatModal">
+    <div class="chat-header">
+      <h3>Asistente IA - Proyecto Gaia</h3>
+      <button class="close-chat" onclick="closeChat()">&times;</button>
+    </div>
+    <div class="chat-container" id="chatContainer">
+      <div class="message bot-message">
+        ¡Hola! Soy el asistente de Proyecto Gaia. ¿En qué puedo ayudarte?
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+    <div class="quick-questions">
+      <button onclick="selectQuestion('¿Qué sensores usa el proyecto?')">¿Qué sensores usa el proyecto?</button>
+      <button onclick="selectQuestion('¿Qué es Proyecto Gaia?')">¿Qué es Proyecto Gaia?</button>
+      <button onclick="selectQuestion('¿Cómo funciona el riego automático?')">¿Cómo funciona el riego automático?</button>
+      <button onclick="selectQuestion('¿Dónde está el código del proyecto?')">¿Dónde está el código?</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Base de conocimiento del chat
+    const knowledgeBase = {
+      "¿qué sensores usa el proyecto?": "El proyecto utiliza sensores de pH, conductividad eléctrica (EC), temperatura, humedad y nivel de agua, conectados a un microcontrolador ESP32.",
+      "¿qué es proyecto gaia?": "Proyecto Gaia es una iniciativa que busca optimizar el cultivo hidropónico mediante tecnología IoT, sensores y automatización, enfocada en entornos urbanos y educativos.",
+      "¿cómo funciona el riego automático?": "El riego se activa mediante una bomba controlada por el microcontrolador, que se activa según los datos de humedad y programación horaria.",
+      "¿dónde está el código del proyecto?": "El código está basado en Arduino y se ejecuta en el ESP32. Incluye lectura de sensores, control de bombas y envío de datos vía WiFi.",
+      "por defecto": "No tengo una respuesta para eso aún. Pregunta algo como: '¿Qué sensores usa el proyecto?' o '¿Qué es Proyecto Gaia?'"
+    };
+
+    // Abrir y cerrar el chat
+    function toggleChat() {
+      const chat = document.getElementById('chatModal');
+      chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function closeChat() {
+      document.getElementById('chatModal').style.display = 'none';
+    }
+
+    // Enviar mensaje
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const question = input.value.trim().toLowerCase();
+      if (!question) return;
+
+      const chatContainer = document.getElementById('chatContainer');
+      chatContainer.innerHTML += `<div class="message user-message">${input.value}</div>`;
+
+      let answer = knowledgeBase[question] || knowledgeBase["por defecto"];
+      chatContainer.innerHTML += `<div class="message bot-message">${answer}</div>`;
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      input.value = '';
+    }
+
+    // Función para seleccionar pregunta frecuente
+    function selectQuestion(question) {
+      document.getElementById('userInput').value = question;
+      sendMessage();
+    }
+
+    // Conectar el botón "IA" del sidebar al chat
+    document.addEventListener('DOMContentLoaded', () => {
+      const iaButton = Array.from(document.querySelectorAll('.sidebar-button')).find(btn => 
+        btn.textContent.includes('IA')
+      );
+      if (iaButton) {
+        iaButton.onclick = function() {
+          openModal('ia');
+          setTimeout(toggleChat, 300);
+        };
+      }
+    });
+
+    // Datos del documento de proceso
+    const procesoData = [
+      { tarea: "Web", prioridad: "P2", propietario: "Manuel Eduardo", estado: "En curso", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "Excelente", producto: "", notas: "" },
+      { tarea: "Menú", prioridad: "P0", propietario: "", estado: "Completado", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "Excelente", producto: "", notas: "" },
+      { tarea: "Contenidos", prioridad: "P2", propietario: "Salomé-Vargas", estado: "En curso", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "Excelente", producto: "", notas: "" },
+      { tarea: "Sensores", prioridad: "P3", propietario: "Manuel Eduardo", estado: "En curso", fechaInicio: "", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Circuito", prioridad: "P1", propietario: "Manuel Eduardo", estado: "En curso", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Programa ESP32", prioridad: "P2", propietario: "Manuel Eduardo", estado: "Completado", fechaInicio: "2025-05-06", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Base de datos", prioridad: "P3", propietario: "Manuel Eduardo", estado: "Completado", fechaInicio: "2025-04-29", fechaFin: "2025-07-08", logro: "Excelente", producto: "", notas: "" },
+      { tarea: "Graficos", prioridad: "P3", propietario: "Salomé-Vargas", estado: "En curso", fechaInicio: "2025-05-15", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Servidor LAN", prioridad: "P1", propietario: "Isabela-suarez@iesanluisgonzaga.edu.co", estado: "En curso", fechaInicio: "2025-05-13", fechaFin: "2025-07-08", logro: "", producto: "", notas: "" },
+      { tarea: "Servidor WAN", prioridad: "P3", propietario: "isabela-suarez@iesanluisgonzaga.edu.co", estado: "Sin comenzar", fechaInicio: "", fechaFin: "2025-07-08", logro: "", producto: "", notas: "" },
+      { tarea: "Prototipo 3D", prioridad: "P2", propietario: "Manuel Eduardo", estado: "Completado", fechaInicio: "2025-02-08", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Prototipo real", prioridad: "P1", propietario: "isabela-suarez, manuel-eduardo, salome-vargas", estado: "En curso", fechaInicio: "", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Prototipo Digital Twin", prioridad: "P2", propietario: "Salome-vargas@iesanluisgonzaga.edu.co", estado: "Sin comenzar", fechaInicio: "2025-05-17", fechaFin: "2025-07-08", logro: "", producto: "", notas: "" },
+      { tarea: "Presentación Autores", prioridad: "P0", propietario: "", estado: "En curso", fechaInicio: "", fechaFin: "2025-07-08", logro: "", producto: "", notas: "" },
+      { tarea: "Evidencias", prioridad: "P1", propietario: "isabela-suarez, manuel-eduardo, salome-vargas", estado: "Completado", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "bien", producto: "", notas: "" },
+      { tarea: "Texto del proyecto", prioridad: "P2", propietario: "isabela-suarez", estado: "Sin comenzar", fechaInicio: "2025-02-04", fechaFin: "2025-07-08", logro: "excelente", producto: "", notas: "" },
+      { tarea: "Tema", prioridad: "P2", propietario: "isabela-suarez", estado: "Completado", fechaInicio: "", fechaFin: "2025-07-08", logro: "excelente", producto: "", notas: "" }
+    ];
+
+    // Función para abrir un modal con contenido específico
+    function openModal(type) {
+      const modal = document.getElementById('modal');
+      const modalText = document.getElementById('modal-text');
+      const content = {
+        'about': `
+          <h2><i class="fas fa-info-circle"></i> Sobre el Proyecto Gaia</h2>
+          <p>El Proyecto Gaia es una iniciativa innovadora que busca revolucionar la agricultura mediante tecnologías de vanguardia enfocadas en la optimización del cultivo hidropónico.</p>
+          <p>Nuestro objetivo es desarrollar sistemas inteligentes que permitan automatizar y optimizar el proceso de cultivo hidropónico, especialmente en entornos urbanos y educativos, promoviendo la sostenibilidad y el uso eficiente de recursos.</p>
+          <p>A través de sensores avanzados, inteligencia artificial y modelado 3D, creamos soluciones accesibles que permiten monitorear y controlar los factores críticos para el crecimiento de plantas en sistemas hidropónicos.</p>
+          <p class="motto" style="text-align: center; margin-top: 30px;">"Gaia: En su cultivo, el futuro siempre activo"</p>
+        `,
+        'team': `
+          <h2><i class="fas fa-users"></i> Integrantes del Proyecto</h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <img src="Isabella.jpeg" alt="Isabella Suarez" class="team-avatar">
+              <h3 class="team-name">Isabella Suarez</h3>
+            </div>
+            <div class="team-member">
+              <img src="eduardo.jpeg" alt="Emanuel Eduardo Ortiz" class="team-avatar">
+              <h3 class="team-name">Emanuel Eduardo Ortiz</h3>
+            </div>
+            <div class="team-member">
+              <img src="Salo.jpeg" alt="Salomé Vargas Tobón" class="team-avatar">
+              <h3 class="team-name">Salomé Vargas Tobón</h3>
+            </div>
+          </div>
+        `,
+        'corporativo': `
+          <h2><i class="fas fa-building"></i> Corporativo</h2>
+          <p>El Proyecto Gaia está respaldado por una estructura corporativa sólida que garantiza su viabilidad y crecimiento sostenible.</p>
+          <ul style="margin: 20px 0; padding-left: 20px;">
+            <li><strong>Misión:</strong> Innovar en agricultura urbana mediante tecnología hidropónica sostenible.</li>
+            <li><strong>Visión:</strong> Ser líderes en soluciones agrícolas tecnológicas para 2030.</li>
+            <li><strong>Valores:</strong> Sostenibilidad, innovación, educación y accesibilidad.</li>
+          </ul>
+          <p class="motto" style="text-align: center; margin-top: 30px;">"Gaia: En su cultivo, el futuro siempre activo"</p>
+        `,
+        'database': `
+          <h2><i class="fas fa-database"></i> Base de Datos</h2>
+          <p>Nuestra plataforma utiliza una base de datos robusta para almacenar y procesar toda la información generada por los sensores y sistemas.</p>
+          <ul style="margin: 20px 0; padding-left: 20px;">
+            <li>Registro continuo de parámetros ambientales (temperatura, humedad, pH, etc.)</li>
+            <li>Histórico de crecimiento de plantas</li>
+            <li>Datos de rendimiento por cultivo</li>
+            <li>Configuraciones óptimas para diferentes especies vegetales</li>
+          </ul>
+          <p>La información se analiza para mejorar continuamente nuestros algoritmos de control.</p>
+          <div style="margin-top: 25px; text-align: center;">
+            <a href="https://sites.google.com/view/datagaia/home" target="_blank" style="
+              background-color: var(--primary-color);
+              color: white;
+              padding: 12px 20px;
+              border-radius: 8px;
+              text-decoration: none;
+              font-weight: 600;
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              transition: var(--transition);
+            ">
+              <i class="fas fa-external-link-alt"></i>
+              Acceder a la Base de Datos Gaia
+            </a>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+              Enlace directo a nuestra plataforma de datos
+            </p>
+          </div>
+        `,
+        'mundo3d': `
+  <h2><i class="fas fa-cube"></i> Modelado 3D</h2>
+  <p>Explora nuestro modelo 3D interactivo del sistema hidropónico GAIA.</p>
+  <div style="text-align: center; margin: 20px 0;">
+          </div>
+          
+          <p>El modelo 3D nos permite visualizar y analizar el diseño del sistema antes de su implementación física.</p>
+          
+          <div style="text-align: center; margin-top: 25px;">
+            <a href="https://www.tinkercad.com/things/0stWgdkxspV-gaia?sharecode=ouW0U2-LtZUH4EWPAU3C3EpzsludUYlPMPno9-CK8pg" target="_blank" style="
+              background-color: var(--primary-color);
+              color: white;
+              padding: 12px 20px;
+              border-radius: 8px;
+              text-decoration: none;
+              font-weight: 600;
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              transition: var(--transition);
+            ">
+              <i class="fas fa-external-link-alt"></i>
+              Ver Modelo 3D Completo
+            </a>
+          </div>
+
+        `,
+        'digitaltwin': `
+          <h2><i class="fas fa-digital-tachograph"></i> Digital Twin</h2>
+          <!-- Contenido vacío según solicitud -->
+        `,
+        'ia': `
+          <h2><i class="fas fa-brain"></i> Inteligencia Artificial</h2>
+          <p>El sistema de inteligencia artificial de Gaia permite analizar datos en tiempo real y tomar decisiones automatizadas para optimizar el crecimiento de las plantas.</p>
+          <p>Utiliza algoritmos de aprendizaje automático para predecir necesidades de riego, ajustar nutrientes y detectar posibles problemas antes de que afecten el cultivo.</p>
+          <p>Puedes interactuar con el asistente IA haciendo clic en el botón de abajo.</p>
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="cta-button" onclick="toggleChat()">
+              <i class="fas fa-robot"></i> Hablar con el Asistente IA
+            </button>
+          </div>
+        `,
+        'sensores': `
+        <h2><i class="fas fa-microchip"></i> Sensores y componentes usados</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+      <h3 style="color: var(--primary-color);"><i class="fas fa-water"></i> Sensor ESP32</h3>
+      <p>.sensor de temperatura integrado para medir la temperatura del chip, sensores táctiles capacitivos para detección de contacto, un sensor Hall para detectar campos magnéticos, y canales DAC para convertir señales digitales en voltajes analógicos</p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+      <h3 style="color: var(--primary-color);"><i class="fas fa-tint"></i> Sensor DHT22 (EC)</h3>
+      <p>mide la temperatura y la humedad relativa del aire. Utiliza un sensor capacitivo de humedad y un termistor para realizar estas mediciones, y entrega los resultados de forma digital a través de un único pin de datos. </p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+      <h3 style="color: var(--primary-color);"><i class="fas fa-thermometer-half"></i> Bomba de agua </h3>
+      <p>mueve agua de un lugar a otro, típicamente aumentando su presión o altura. Funciona utilizando energía para desplazar el agua desde un área de menor presión o altitud hacia una de mayor presión. </p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+      <h3 style="color: var(--primary-color);"><i class="fas fa-cloud-rain"></i> RELE </h3>
+      <p>permite controlar un circuito de alta corriente con una señal de baja corriente. Básicamente, funciona como un puente entre dos circuitos: uno de control (de baja corriente) y otro controlado (de alta corriente). </p>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+      <h3 style="color: var(--primary-color);"><i class="fas fa-tint-slash"></i> Bateria de 5V</h3>
+      <p>se utiliza principalmente para alimentar dispositivos electrónicos que requieren esa tensión específica.</p>
+    </div>
+        `,
+        'cronograma': `
+          <h2><i class="fas fa-calendar-alt"></i> Cronograma y Proceso</h2>
+          <p>El proyecto sigue un cronograma detallado para garantizar el cumplimiento de objetivos.</p>
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>Próximos hitos:</h3>
+            <ul>
+              <li><strong>Fase actual:</strong> Pruebas de campo con cultivos de lechuga</li>
+              <li><strong>Siguiente fase:</strong> Implementación en escuela piloto</li>
+              <li><strong>Próximos 3 meses:</strong> Optimización de algoritmos de IA</li>
+              <li><strong>6 meses:</strong> Versión comercial mínima viable</li>
+            </ul>
+          </div>
+          <h3 style="margin-top: 30px;">Documento de Proceso</h3>
+          <div style="margin: 20px 0; text-align: center;">
+            <a href="GAIA PROCESO.xlsx" class="download-button" download>
+              <i class="fas fa-download"></i> Descargar Documento Completo
+            </a>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="process-table">
+              <thead>
+                <tr>
+                  <th>Tarea</th>
+                  <th>Prioridad</th>
+                  <th>Propietario</th>
+                  <th>Estado</th>
+                  <th>Fecha Inicio</th>
+                  <th>Fecha Fin</th>
+                  <th>Logro</th>
+                </tr>
+              </thead>
+              <tbody id="process-table-body">
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top: 20px; background-color: #f8f9fa; padding: 15px; border-radius: 8px;">
+            <h3>Leyenda:</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+              <div><span style="display: inline-block; width: 15px; height: 15px; background-color: #ffcccc; margin-right: 5px;"></span> Prioridad P0 (Crítica)</div>
+              <div><span style="display: inline-block; width: 15px; height: 15px; background-color: #ffe6cc; margin-right: 5px;"></span> Prioridad P1 (Alta)</div>
+              <div><span style="display: inline-block; width: 15px; height: 15px; background-color: #ffffcc; margin-right: 5px;"></span> Prioridad P2 (Media)</div>
+              <div><span style="display: inline-block; width: 15px; height: 15px; background-color: #e6ffcc; margin-right: 5px;"></span> Prioridad P3 (Baja)</div>
+              <div><span style="color: #1a5d1a; font-weight: bold;">Completado</span></div>
+              <div><span style="color: #e67e22; font-weight: bold;">En curso</span></div>
+              <div><span style="color: #7f8c8d;">Sin comenzar</span></div>
+            </div>
+          </div>
+        `,
+        'bitacoras': `
+          <h2><i class="fas fa-book"></i> Bitácora Fase 1 - Proyecto GAIA</h2>
+          <div style="text-align: center; margin-bottom: 20px;">
+            <img src="gaia.jpeg" alt="Logo GAIA" style="max-height: 150px; border-radius: 8px; margin-bottom: 15px;">
+          </div>
+          <div class="bitacora-section">
+            <h3><i class="fas fa-seedling"></i> Introducción</h3>
+            <p>GAIA es un dispositivo semi-automático enfocado en el cultivo de lechuga. Automatiza el riego mediante tuberías de PVC o silicona con una válvula de retención para evitar el retroceso del agua y un aspersor. Este sistema será integrado dentro de un hidropónico vertical, optimizando el crecimiento y monitoreo del cultivo.</p>
+          </div>
+          <div class="bitacora-section">
+            <h3><i class="fas fa-bullseye"></i> Objetivos del Proyecto</h3>
+            <ul style="margin-left: 20px;">
+              <li>Automatizar el riego de la lechuga en un sistema hidropónico</li>
+              <li>Monitorear condiciones ambientales (temperatura, humedad, pH, conductividad eléctrica)</li>
+              <li>Integrar aplicación móvil con IA y modo automático de riego</li>
+              <li>Verificar eficiencia del sistema mediante pruebas prolongadas</li>
+            </ul>
+          </div>
+          <div class="bitacora-section">
+            <h3><i class="fas fa-microchip"></i> Componentes del Sistema</h3>
+            <h4>Hardware:</h4>
+            <ul style="margin-left: 20px;">
+              <li>Microcontrolador</li>
+              <li>Tuberías de PVC/silicona</li>
+              <li>Fuente de alimentación</li>
+              <li>Válvula de retención</li>
+              <li>Bomba de agua</li>
+            </ul>
+            <h4>Sensores:</h4>
+            <ul style="margin-left: 20px;">
+              <li>Temperatura y humedad</li>
+              <li>pH</li>
+              <li>Conductividad eléctrica (EC)</li>
+              <li>Nivel de agua</li>
+            </ul>
+          </div>
+          <div class="bitacora-section">
+            <h3><i class="fas fa-code"></i> Implementación del Sistema</h3>
+            <p>El sistema emplea un código basado en Arduino para la lectura de sensores y control de actuadores:</p>
+            <div class="code-block">
+              <pre>#include &lt;Wire.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt; // Para MQTT si se usa
+// Pines de los sensores y actuadores
+#define PH_SENSOR_PIN 34
+#define EC_SENSOR_PIN 35
+#define TEMP_SENSOR_PIN 32
+#define NIVEL_AGUA_PIN 33
+#define BOMBA_NUTRIENTES 26
+#define BOMBA_PH_MAS 27
+#define BOMBA_PH_MENOS 25
+#define BOMBA_RECIRCULACION 14
+// Variables de control
+float ph, ec, temperatura;
+int nivelAgua;
+void setup() {
+  Serial.begin(115200);
+  pinMode(PH_SENSOR_PIN, INPUT);
+  pinMode(EC_SENSOR_PIN, INPUT);
+  pinMode(TEMP_SENSOR_PIN, INPUT);
+  pinMode(NIVEL_AGUA_PIN, INPUT);
+  pinMode(BOMBA_NUTRIENTES, OUTPUT);
+  pinMode(BOMBA_PH_MAS, OUTPUT);
+  pinMode(BOMBA_PH_MENOS, OUTPUT);
+  pinMode(BOMBA_RECIRCULACION, OUTPUT);
+}
+void loop() {
+  ph = leerPH();
+  ec = leerEC();
+  temperatura = leerTemperatura();
+  nivelAgua = digitalRead(NIVEL_AGUA_PIN);
+  ajustarNutrientes();
+  ajustarPH();
+  controlarRecirculacion();
+  delay(5000); // Esperar 5 segundos entre mediciones
+}
+float leerPH() {
+  int lectura = analogRead(PH_SENSOR_PIN);
+  return (lectura * 14.0) / 4095.0; // Convertir a escala de pH
+}
+float leerEC() {
+  int lectura = analogRead(EC_SENSOR_PIN);
+  return (lectura * 2.5) / 4095.0; // Convertir a mS/cm
+}
+float leerTemperatura() {
+  int lectura = analogRead(TEMP_SENSOR_PIN);
+  return (lectura * 50.0) / 4095.0; // Convertir a grados Celsius
+}
+void ajustarNutrientes() {
+  if (ec &lt; 1.2) {
+    digitalWrite(BOMBA_NUTRIENTES, HIGH);
+    delay(2000);
+    digitalWrite(BOMBA_NUTRIENTES, LOW);
+  }
+}
+void ajustarPH() {
+  if (ph &lt; 5.5) {
+    digitalWrite(BOMBA_PH_MAS, HIGH);
+    delay(2000);
+    digitalWrite(BOMBA_PH_MAS, LOW);
+  } else if (ph &gt; 6.5) {
+    digitalWrite(BOMBA_PH_MENOS, HIGH);
+    delay(2000);
+    digitalWrite(BOMBA_PH_MENOS, LOW);
+  }
+}
+void controlarRecirculacion() {
+  if (nivelAgua == HIGH) {
+    digitalWrite(BOMBA_RECIRCULACION, HIGH);
+  } else {
+    digitalWrite(BOMBA_RECIRCULACION, LOW);
+  }
+}</pre>
+            </div>
+          </div>
+          <div style="margin-top: 30px; text-align: center;">
+            <button onclick="downloadBitacora()" style="background-color: var(--primary-color); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);">
+              <i class="fas fa-download"></i> Descargar Bitácora Completa
+            </button>
+          </div>
+        `,
+        'prototipos': `
+          <h2><i class="fas fa-flask"></i> Prototipos</h2>
+          <p>El Proyecto Gaia ha desarrollado varios prototipos funcionales que demuestran la viabilidad de nuestros sistemas hidropónicos automatizados.</p>
+          <div style="text-align: center; margin: 20px 0;">
+          </div>
+          <h3>Características principales de los prototipos:</h3>
+          <ul>
+            <li>Diseño modular y escalable</li>
+            <li>Integración completa con sensores IoT</li>
+            <li>Control automático de riego y nutrientes</li>
+            <li>Interfaz de usuario intuitiva</li>
+            <li>Compatibilidad con modelos 3D y Digital Twin</li>
+          </ul>
+          <p>Actualmente estamos en la versión 2.1 del prototipo, con mejoras significativas en eficiencia.</p>
+        `,
+        'cultivo': `
+          <h2><i class="fas fa-seedling"></i> Proceso de Cultivo</h2>
+          <p>Registro fotográfico del desarrollo de nuestros cultivos hidropónicos.</p>
+          <div class="upload-area" onclick="document.getElementById('file-upload').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <div class="upload-text">Haz clic para subir fotos del proceso de cultivo</div>
+            <button class="upload-button">Seleccionar archivos</button>
+            <input type="file" id="file-upload" accept="image/*" multiple style="display: none;" onchange="handleFileUpload(this.files)">
+          </div>
+          <div class="photo-gallery" id="photo-gallery">
+            <!-- Las fotos se cargarán aquí desde localStorage -->
+          </div>
+          <p style="margin-top: 20px;">Este registro nos permite analizar visualmente el progreso y compartir los resultados con el equipo.</p>
+        `,
+        'evidencias': `
+          <h2><i class="fas fa-camera"></i> Evidencias del Proyecto</h2>
+          <p>Sube fotos y videos como evidencia del desarrollo del proyecto.</p>
+          <div class="upload-area" onclick="document.getElementById('evidence-upload').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <div class="upload-text">Haz clic para subir evidencias (fotos/videos)</div>
+            <input type="file" id="evidence-upload" accept="image/*,video/*" multiple style="display: none;" onchange="handleEvidenceUpload(this.files)">
+          </div>
+          <div class="photo-gallery" id="evidence-gallery">
+            <!-- Evidencias subidas aparecerán aquí -->
+          </div>
+          <div style="margin-top: 20px;">
+            <h3>Instrucciones:</h3>
+            <ul>
+              <li>Formatos aceptados: JPG, PNG, MP4</li>
+              <li>Tamaño máximo por archivo: 10MB</li>
+              <li>Las evidencias se guardarán permanentemente</li>
+            </ul>
+          </div>
+        `,
+        'fase1': `
+          <h2><i class="fas fa-search"></i> Fase 1: Investigación</h2>
+          <p>En esta fase inicial realizamos un estudio exhaustivo de las necesidades y tecnologías disponibles.</p>
+          <ul>
+            <li>Análisis de mercado y usuarios potenciales</li>
+            <li>Investigación de tecnologías hidropónicas existentes</li>
+            <li>Evaluación de sensores y sistemas de control</li>
+            <li>Definición de requisitos técnicos</li>
+          </ul>
+          <p>Duración: 2 meses | Estado: Completado</p>
+        `,
+        'fase2': `
+          <h2><i class="fas fa-drafting-compass"></i> Fase 2: Diseño de Sensores</h2>
+          <p>Desarrollo de los primeros prototipos de sensores y sistemas de control.</p>
+          <ul>
+            <li>Diseño de circuitos para sensores</li>
+            <li>Selección de componentes electrónicos</li>
+            <li>Primeras pruebas de funcionalidad</li>
+            <li>Integración inicial con software</li>
+          </ul>
+          <p>Duración: 1.5 meses | Estado: Completado</p>
+        `,
+        'fase3': `
+          <h2><i class="fas fa-laptop-code"></i> Fase 3: Desarrollo de Plataforma</h2>
+          <p>Creación de la plataforma software que gestionará todo el sistema.</p>
+          <ul>
+            <li>Desarrollo de backend para manejo de datos</li>
+            <li>Diseño de interfaz de usuario</li>
+            <li>Conexión con sensores y actuadores</li>
+            <li>Primeras versiones de algoritmos de control</li>
+          </ul>
+          <p>Duración: 2 meses | Estado: En progreso (80%)</p>
+        `,
+        'fase4': `
+          <h2><i class="fas fa-vial"></i> Fase 4: Pruebas de Campo</h2>
+          <p>Implementación del sistema en condiciones reales de cultivo.</p>
+          <ul>
+            <li>Pruebas con diferentes especies vegetales</li>
+            <li>Ajuste de parámetros según resultados</li>
+            <li>Optimización de consumo de recursos</li>
+            <li>Validación de interfaz de usuario</li>
+          </ul>
+          <p>Duración: 1.5 meses | Estado: Próxima fase</p>
+        `,
+        'fase5': `
+          <h2><i class="fas fa-check-double"></i> Fase 5: Validación</h2>
+          <p>Evaluación exhaustiva del sistema con métricas definidas.</p>
+          <ul>
+            <li>Comparación con sistemas tradicionales</li>
+            <li>Medición de eficiencia en recursos</li>
+            <li>Evaluación de usabilidad</li>
+            <li>Preparación para escalamiento</li>
+          </ul>
+          <p>Duración: 1 mes | Estado: Pendiente</p>
+        `,
+        'fase6': `
+          <h2><i class="fas fa-rocket"></i> Fase 6: Implementación</h2>
+          <p>Lanzamiento del sistema en entornos reales de producción.</p>
+          <ul>
+            <li>Instalación en primeros clientes</li>
+            <li>Capacitación de usuarios</li>
+            <li>Monitoreo continuo</li>
+            <li>Recolección de feedback</li>
+          </ul>
+          <p>Duración: Continuo | Estado: Pendiente</p>
+        `
+      };
+      modalText.innerHTML = content[type] || '<p>Contenido no disponible actualmente.</p>';
+      modal.style.display = 'flex';
+
+      if (type === 'cultivo') {
+        loadSavedPhotos();
+      }
+      if (type === 'cronograma') {
+        generateProcessTable();
+      }
+      if (type === 'evidencias') {
+        loadSavedEvidence();
+      }
+    }
+
+    // Generar tabla de proceso
+    function generateProcessTable() {
+      const tableBody = document.getElementById('process-table-body');
+      tableBody.innerHTML = '';
+      procesoData.forEach(item => {
+        const row = document.createElement('tr');
+        const priorityClass = 'priority-' + item.prioridad.toLowerCase();
+        let statusClass = '';
+        let statusText = item.estado;
+        if (item.estado === 'Completado') {
+          statusClass = 'status-completed';
+        } else if (item.estado === 'En curso') {
+          statusClass = 'status-encurso';
+        } else if (item.estado === 'Sin comenzar') {
+          statusClass = 'status-sincomenzar';
+        }
+        row.innerHTML = `
+          <td>${item.tarea}</td>
+          <td class="${priorityClass}">${item.prioridad}</td>
+          <td>${item.propietario || '-'}</td>
+          <td class="${statusClass}">${statusText}</td>
+          <td>${item.fechaInicio || '-'}</td>
+          <td>${item.fechaFin || '-'}</td>
+          <td>${item.logro || '-'}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Cargar fotos desde localStorage
+    function loadSavedPhotos() {
+      const gallery = document.getElementById('photo-gallery');
+      const savedPhotos = JSON.parse(localStorage.getItem('gaiaCultivoPhotos')) || [];
+      gallery.innerHTML = '';
+      savedPhotos.forEach((photoData, index) => {
+        const photoItem = document.createElement('div');
+        photoItem.className = 'photo-item';
+        const img = document.createElement('img');
+        img.src = photoData;
+        img.alt = 'Foto de cultivo ' + (index + 1);
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-photo';
+        deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+        deleteBtn.onclick = (e) => {
+          e.stopPropagation();
+          deletePhoto(index);
+        };
+        photoItem.appendChild(img);
+        photoItem.appendChild(deleteBtn);
+        gallery.appendChild(photoItem);
+      });
+    }
+
+    // Subir fotos
+    function handleFileUpload(files) {
+      const savedPhotos = JSON.parse(localStorage.getItem('gaiaCultivoPhotos')) || [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            savedPhotos.push(e.target.result);
+            localStorage.setItem('gaiaCultivoPhotos', JSON.stringify(savedPhotos));
+            loadSavedPhotos();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+      if (files.length > 0) {
+        alert(`Se agregaron ${files.length} fotos correctamente.`);
+      }
+    }
+
+    // Eliminar foto
+    function deletePhoto(index) {
+      const savedPhotos = JSON.parse(localStorage.getItem('gaiaCultivoPhotos')) || [];
+      savedPhotos.splice(index, 1);
+      localStorage.setItem('gaiaCultivoPhotos', JSON.stringify(savedPhotos));
+      loadSavedPhotos();
+    }
+
+    // Cargar evidencias
+    function loadSavedEvidence() {
+      const gallery = document.getElementById('evidence-gallery');
+      const savedEvidence = JSON.parse(localStorage.getItem('gaiaEvidence')) || [];
+      gallery.innerHTML = '';
+      savedEvidence.forEach((item, index) => {
+        const mediaItem = document.createElement('div');
+        mediaItem.className = 'photo-item';
+        if (item.type === 'image') {
+          const img = document.createElement('img');
+          img.src = item.data;
+          mediaItem.appendChild(img);
+        } else {
+          const video = document.createElement('video');
+          video.src = item.data;
+          video.controls = true;
+          mediaItem.appendChild(video);
+        }
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-photo';
+        deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+        deleteBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteEvidence(index);
+        };
+        mediaItem.appendChild(deleteBtn);
+        gallery.appendChild(mediaItem);
+      });
+    }
+
+    // Subir evidencias
+    function handleEvidenceUpload(files) {
+      const savedEvidence = JSON.parse(localStorage.getItem('gaiaEvidence')) || [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.type.match('image.*') || file.type.match('video.*')) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            savedEvidence.push({
+              type: file.type.split('/')[0],
+              data: e.target.result,
+              timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('gaiaEvidence', JSON.stringify(savedEvidence));
+            loadSavedEvidence();
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+      if (files.length > 0) {
+        alert(`Se agregaron ${files.length} evidencias correctamente.`);
+      }
+    }
+
+    // Eliminar evidencia
+    function deleteEvidence(index) {
+      const savedEvidence = JSON.parse(localStorage.getItem('gaiaEvidence')) || [];
+      savedEvidence.splice(index, 1);
+      localStorage.setItem('gaiaEvidence', JSON.stringify(savedEvidence));
+      loadSavedEvidence();
+    }
+
+    // Descargar bitácora
+    function downloadBitacora() {
+      alert("Descargando documento Bitacora_GAIA.docx...");
+    }
+
+    // Cerrar modal
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    // Cerrar modal al hacer clic fuera
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+    // Cargar al inicio
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash === '#cultivo') {
+        openModal('cultivo');
+      }
+    });
+  </script>
+</body>
+</html
